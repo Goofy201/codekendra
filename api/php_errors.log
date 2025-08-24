@@ -1,0 +1,113 @@
+[24-Aug-2025 13:34:03 Europe/Berlin] PHP Warning:  require_once(db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\test_api.php on line 16
+[24-Aug-2025 13:34:03 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'db.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\test_api.php:16
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\test_api.php on line 16
+[24-Aug-2025 13:34:05 Europe/Berlin] PHP Warning:  require_once(db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\test_api.php on line 16
+[24-Aug-2025 13:34:05 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'db.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\test_api.php:16
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\test_api.php on line 16
+[24-Aug-2025 13:34:06 Europe/Berlin] PHP Warning:  require_once(db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\test_api.php on line 16
+[24-Aug-2025 13:34:06 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'db.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\test_api.php:16
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\test_api.php on line 16
+[24-Aug-2025 13:34:06 Europe/Berlin] PHP Warning:  require_once(db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\test_api.php on line 16
+[24-Aug-2025 13:34:06 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'db.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\test_api.php:16
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\test_api.php on line 16
+[24-Aug-2025 13:34:06 Europe/Berlin] PHP Warning:  require_once(db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\test_api.php on line 16
+[24-Aug-2025 13:34:06 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'db.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\test_api.php:16
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\test_api.php on line 16
+[24-Aug-2025 13:34:30 Europe/Berlin] PHP Warning:  require_once(db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\test_api.php on line 16
+[24-Aug-2025 13:34:30 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'db.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\test_api.php:16
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\test_api.php on line 16
+[24-Aug-2025 13:37:47 Europe/Berlin] get_messages.php called with POST data: to_user_id=161&from_user_id=160&
+[24-Aug-2025 13:37:48 Europe/Berlin] From user ID: 160, To user ID: 161
+[24-Aug-2025 13:37:53 Europe/Berlin] get_chat_list.php called with POST data: {"user_id":"160"}
+[24-Aug-2025 13:37:53 Europe/Berlin] User ID: 0
+[24-Aug-2025 13:37:53 Europe/Berlin] Error in get_chat_list.php: Missing user ID
+[24-Aug-2025 13:44:44 Europe/Berlin] PHP Warning:  include(C:\xampp\htdocs\codekendra\api/db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 15
+[24-Aug-2025 13:44:44 Europe/Berlin] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\codekendra\api/db.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 15
+[24-Aug-2025 13:44:44 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function getDbConnection() in C:\xampp\htdocs\codekendra\api\get_chat_list.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 19
+[24-Aug-2025 13:44:55 Europe/Berlin] PHP Warning:  include(C:\xampp\htdocs\codekendra\api/db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\get_messages.php on line 15
+[24-Aug-2025 13:44:55 Europe/Berlin] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\codekendra\api/db.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\get_messages.php on line 15
+[24-Aug-2025 13:44:55 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function getDbConnection() in C:\xampp\htdocs\codekendra\api\get_messages.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\get_messages.php on line 19
+[24-Aug-2025 13:45:24 Europe/Berlin] PHP Warning:  include(C:\xampp\htdocs\codekendra\api/db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\get_messages.php on line 15
+[24-Aug-2025 13:45:24 Europe/Berlin] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\codekendra\api/db.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\get_messages.php on line 15
+[24-Aug-2025 13:45:24 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function getDbConnection() in C:\xampp\htdocs\codekendra\api\get_messages.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\get_messages.php on line 19
+[24-Aug-2025 13:47:05 Europe/Berlin] PHP Warning:  include(C:\xampp\htdocs\codekendra\api/db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\send_message.php on line 15
+[24-Aug-2025 13:47:05 Europe/Berlin] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\codekendra\api/db.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\send_message.php on line 15
+[24-Aug-2025 13:47:05 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function getDbConnection() in C:\xampp\htdocs\codekendra\api\send_message.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\send_message.php on line 19
+[24-Aug-2025 13:47:12 Europe/Berlin] PHP Warning:  include(C:\xampp\htdocs\codekendra\api/db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\send_message.php on line 15
+[24-Aug-2025 13:47:12 Europe/Berlin] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\codekendra\api/db.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\send_message.php on line 15
+[24-Aug-2025 13:47:12 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function getDbConnection() in C:\xampp\htdocs\codekendra\api\send_message.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\send_message.php on line 19
+[24-Aug-2025 13:47:30 Europe/Berlin] PHP Warning:  include(C:\xampp\htdocs\codekendra\api/db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 15
+[24-Aug-2025 13:47:30 Europe/Berlin] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\codekendra\api/db.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 15
+[24-Aug-2025 13:47:30 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function getDbConnection() in C:\xampp\htdocs\codekendra\api\get_chat_list.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 19
+[24-Aug-2025 13:47:31 Europe/Berlin] PHP Warning:  include(C:\xampp\htdocs\codekendra\api/db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 15
+[24-Aug-2025 13:47:31 Europe/Berlin] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\codekendra\api/db.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 15
+[24-Aug-2025 13:47:31 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function getDbConnection() in C:\xampp\htdocs\codekendra\api\get_chat_list.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 19
+[24-Aug-2025 13:47:31 Europe/Berlin] PHP Warning:  include(C:\xampp\htdocs\codekendra\api/db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 15
+[24-Aug-2025 13:47:31 Europe/Berlin] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\codekendra\api/db.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 15
+[24-Aug-2025 13:47:31 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function getDbConnection() in C:\xampp\htdocs\codekendra\api\get_chat_list.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 19
+[24-Aug-2025 13:47:31 Europe/Berlin] PHP Warning:  include(C:\xampp\htdocs\codekendra\api/db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 15
+[24-Aug-2025 13:47:31 Europe/Berlin] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\codekendra\api/db.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 15
+[24-Aug-2025 13:47:31 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function getDbConnection() in C:\xampp\htdocs\codekendra\api\get_chat_list.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 19
+[24-Aug-2025 13:47:47 Europe/Berlin] PHP Warning:  include(C:\xampp\htdocs\codekendra\api/db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 15
+[24-Aug-2025 13:47:47 Europe/Berlin] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\codekendra\api/db.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 15
+[24-Aug-2025 13:47:47 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function getDbConnection() in C:\xampp\htdocs\codekendra\api\get_chat_list.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 19
+[24-Aug-2025 13:47:52 Europe/Berlin] PHP Warning:  include(C:\xampp\htdocs\codekendra\api/db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 15
+[24-Aug-2025 13:47:52 Europe/Berlin] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\codekendra\api/db.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 15
+[24-Aug-2025 13:47:52 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function getDbConnection() in C:\xampp\htdocs\codekendra\api\get_chat_list.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\get_chat_list.php on line 19
+[24-Aug-2025 13:48:05 Europe/Berlin] PHP Warning:  include(C:\xampp\htdocs\codekendra\api/db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\get_messages.php on line 15
+[24-Aug-2025 13:48:05 Europe/Berlin] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\codekendra\api/db.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\get_messages.php on line 15
+[24-Aug-2025 13:48:05 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function getDbConnection() in C:\xampp\htdocs\codekendra\api\get_messages.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\get_messages.php on line 19
+[24-Aug-2025 13:48:22 Europe/Berlin] PHP Warning:  include(C:\xampp\htdocs\codekendra\api/db.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codekendra\api\send_message.php on line 15
+[24-Aug-2025 13:48:22 Europe/Berlin] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\codekendra\api/db.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codekendra\api\send_message.php on line 15
+[24-Aug-2025 13:48:22 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function getDbConnection() in C:\xampp\htdocs\codekendra\api\send_message.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\codekendra\api\send_message.php on line 19
