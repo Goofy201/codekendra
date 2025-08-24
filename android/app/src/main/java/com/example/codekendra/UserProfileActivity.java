@@ -23,8 +23,6 @@ import com.android.volley.toolbox.Volley;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 
-import de.hdodenhof.circleimageview.CircleImageView;
-
 import org.json.JSONObject;
 
 import java.util.HashMap;
@@ -32,16 +30,13 @@ import java.util.Map;
 
 public class UserProfileActivity extends AppCompatActivity {
     private static final String TAG = "UserProfileActivity";
-
     // UI Components
     private Toolbar toolbar;
-    private CircleImageView profileImage;
-    private ImageView profileImageRegular; // Fallback for regular ImageView
+    private ImageView profileImage;
     private TextView profileName, profileUsername, profileBio, tvPostCount, tvFollowers, tvFollowing;
-    private Button btnFollow;
+    private Button btnFollow, btnMessage;
     private RecyclerView recyclerPosts;
     private LinearLayout emptyPostsLayout;
-
     // User data
     private int targetUserId;
     private String username;
@@ -49,7 +44,6 @@ public class UserProfileActivity extends AppCompatActivity {
     private boolean isFollowing = false;
     private boolean isFollowRequestPending = false;
     private boolean isOwnProfile = false;
-
     // Session and server
     private SessionManager sessionManager;
     private String serverIp;
@@ -59,12 +53,10 @@ public class UserProfileActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_user_profile);
-
         initializeComponents();
         setupToolbar();
         setupClickListeners();
         loadUserProfile();
-
         // Only check follow/block status for other users, not own profile
         if (!isOwnProfile) {
             checkFollowStatus();
@@ -75,38 +67,17 @@ public class UserProfileActivity extends AppCompatActivity {
     private void initializeComponents() {
         sessionManager = new SessionManager(this);
         serverIp = getString(R.string.server_ip);
-
         // Get user data from intent
         targetUserId = getIntent().getIntExtra("user_id", -1);
         username = getIntent().getStringExtra("username");
-
         // Check if this is the user's own profile
         int currentUserId = sessionManager.getUserId();
         isOwnProfile = (targetUserId == currentUserId);
-
         Log.d(TAG, "Current user ID: " + currentUserId + ", Target user ID: " + targetUserId + ", Own profile: " + isOwnProfile);
-
         PROFILE_URL = "http://" + serverIp + "/codekendra/api/get_user_profile.php";
-
         // Find views
         toolbar = findViewById(R.id.toolbar);
-
-        // FIXED: Handle both CircleImageView and regular ImageView
-        View profileImageView = findViewById(R.id.profile_image);
-        try {
-            if (profileImageView instanceof de.hdodenhof.circleimageview.CircleImageView) {
-                profileImage = (CircleImageView) profileImageView;
-                profileImageRegular = null;
-            } else {
-                profileImage = null;
-                profileImageRegular = (ImageView) profileImageView;
-            }
-        } catch (ClassCastException e) {
-            Log.w(TAG, "Profile image casting issue, using regular ImageView");
-            profileImage = null;
-            profileImageRegular = (ImageView) profileImageView;
-        }
-
+        profileImage = findViewById(R.id.profile_image);
         profileName = findViewById(R.id.profile_name);
         profileUsername = findViewById(R.id.profile_username);
         profileBio = findViewById(R.id.profile_bio);
@@ -114,13 +85,14 @@ public class UserProfileActivity extends AppCompatActivity {
         tvFollowers = findViewById(R.id.tv_followers);
         tvFollowing = findViewById(R.id.tv_following);
         btnFollow = findViewById(R.id.btn_follow);
+        btnMessage = findViewById(R.id.btn_message);
         recyclerPosts = findViewById(R.id.recycler_posts);
         emptyPostsLayout = findViewById(R.id.empty_posts_layout);
-
-        // Hide follow button immediately if it's own profile
+        // Hide buttons immediately if it's own profile
         if (isOwnProfile) {
             btnFollow.setVisibility(View.GONE);
-            Log.d(TAG, "Hidden follow button for own profile");
+            btnMessage.setVisibility(View.GONE);
+            Log.d(TAG, "Hidden buttons for own profile");
         }
     }
 
@@ -130,6 +102,7 @@ public class UserProfileActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setTitle("@" + username);
         }
+        // Set up the back button click listener
         toolbar.setNavigationOnClickListener(v -> finish());
     }
 
@@ -139,12 +112,10 @@ public class UserProfileActivity extends AppCompatActivity {
                 Toast.makeText(this, "❌ Cannot follow yourself", Toast.LENGTH_SHORT).show();
                 return;
             }
-
             if (isBlocked) {
                 Toast.makeText(this, "❌ Cannot follow blocked user", Toast.LENGTH_SHORT).show();
                 return;
             }
-
             if (isFollowing) {
                 unfollowUser();
             } else if (isFollowRequestPending) {
@@ -152,6 +123,14 @@ public class UserProfileActivity extends AppCompatActivity {
             } else {
                 followUser();
             }
+        });
+
+        // In UserProfileActivity.java, update the message button click listener
+        btnMessage.setOnClickListener(v -> {
+            // Open chat with this user
+            Intent intent = new Intent(UserProfileActivity.this, ChatActivity.class);
+            intent.putExtra("RECIPIENT_ID", targetUserId); // Pass the target user ID
+            startActivity(intent);
         });
     }
 
@@ -170,18 +149,11 @@ public class UserProfileActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
-
-        if (id == R.id.menu_message) {
-            Toast.makeText(this, "💬 Messaging feature coming soon", Toast.LENGTH_SHORT).show();
-            return true;
-        } else if (id == R.id.menu_block) {
+        if (id == R.id.menu_block) {
             blockUser();
             return true;
         } else if (id == R.id.menu_unblock) {
             unblockUser();
-            return true;
-        } else if (id == android.R.id.home) {
-            finish();
             return true;
         }
         return super.onOptionsItemSelected(item);
@@ -193,10 +165,8 @@ public class UserProfileActivity extends AppCompatActivity {
             finish();
             return;
         }
-
         String url = PROFILE_URL + "?user_id=" + targetUserId;
         Log.d(TAG, "Loading profile from: " + url);
-
         JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
                 response -> {
                     Log.d(TAG, "User profile response: " + response.toString());
@@ -206,7 +176,6 @@ public class UserProfileActivity extends AppCompatActivity {
                     Log.e(TAG, "Error loading user profile: " + error.toString());
                     Toast.makeText(this, "❌ Failed to load profile", Toast.LENGTH_SHORT).show();
                 });
-
         Volley.newRequestQueue(this).add(request);
     }
 
@@ -214,18 +183,15 @@ public class UserProfileActivity extends AppCompatActivity {
         try {
             if ("success".equals(response.getString("status"))) {
                 JSONObject user = response.getJSONObject("user");
-
                 String firstName = user.optString("first_name", "");
                 String lastName = user.optString("last_name", "");
                 String displayName = firstName + " " + lastName;
                 String username = user.optString("username", "");
                 String bio = user.optString("bio", "No bio available");
                 String profilePic = user.optString("profile_pic", "default_profile.jpg");
-
                 int postCount = user.optInt("post_count", 0);
                 int followers = user.optInt("followers", 0);
                 int following = user.optInt("following", 0);
-
                 // Update UI
                 profileName.setText(displayName.trim().isEmpty() ? username : displayName);
                 profileUsername.setText("@" + username);
@@ -233,39 +199,20 @@ public class UserProfileActivity extends AppCompatActivity {
                 tvPostCount.setText(String.valueOf(postCount));
                 tvFollowers.setText(String.valueOf(followers));
                 tvFollowing.setText(String.valueOf(following));
-
-                // FIXED: Load profile image for both CircleImageView and regular ImageView
+                // Load profile image
                 if (!isBlocked) {
                     String imageUrl = "http://" + serverIp + "/codekendra/web/assets/img/profile/" + profilePic;
-
-                    if (profileImage != null) {
-                        // Use CircleImageView
-                        Glide.with(this)
-                                .load(imageUrl)
-                                .circleCrop()
-                                .placeholder(R.drawable.default_profile)
-                                .error(R.drawable.default_profile)
-                                .diskCacheStrategy(DiskCacheStrategy.ALL)
-                                .into(profileImage);
-                    } else if (profileImageRegular != null) {
-                        // Use regular ImageView
-                        Glide.with(this)
-                                .load(imageUrl)
-                                .circleCrop()
-                                .placeholder(R.drawable.default_profile)
-                                .error(R.drawable.default_profile)
-                                .diskCacheStrategy(DiskCacheStrategy.ALL)
-                                .into(profileImageRegular);
-                    }
+                    Glide.with(this)
+                            .load(imageUrl)
+                            .circleCrop()
+                            .placeholder(R.drawable.default_profile)
+                            .error(R.drawable.default_profile)
+                            .diskCacheStrategy(DiskCacheStrategy.ALL)
+                            .into(profileImage);
                 } else {
                     // Set default image for blocked users
-                    if (profileImage != null) {
-                        profileImage.setImageResource(R.drawable.default_profile);
-                    } else if (profileImageRegular != null) {
-                        profileImageRegular.setImageResource(R.drawable.default_profile);
-                    }
+                    profileImage.setImageResource(R.drawable.default_profile);
                 }
-
             } else {
                 String errorMsg = response.optString("message", "Unknown error");
                 Toast.makeText(this, "❌ " + errorMsg, Toast.LENGTH_SHORT).show();
@@ -281,9 +228,7 @@ public class UserProfileActivity extends AppCompatActivity {
             Log.d(TAG, "Skipping follow status check for own profile");
             return;
         }
-
         String url = "http://" + serverIp + "/codekendra/api/check_follow_status.php";
-
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {
                     Log.d(TAG, "Follow status response: " + response);
@@ -306,7 +251,6 @@ public class UserProfileActivity extends AppCompatActivity {
                 return params;
             }
         };
-
         Volley.newRequestQueue(this).add(request);
     }
 
@@ -315,9 +259,7 @@ public class UserProfileActivity extends AppCompatActivity {
             Log.d(TAG, "Skipping block status check for own profile");
             return;
         }
-
         String url = "http://" + serverIp + "/codekendra/api/check_block_status.php";
-
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {
                     Log.d(TAG, "Block status response: " + response);
@@ -341,7 +283,6 @@ public class UserProfileActivity extends AppCompatActivity {
                 return params;
             }
         };
-
         Volley.newRequestQueue(this).add(request);
     }
 
@@ -351,7 +292,6 @@ public class UserProfileActivity extends AppCompatActivity {
             Log.d(TAG, "Follow button hidden for own profile");
             return;
         }
-
         switch (followStatus) {
             case "accepted":
                 isFollowing = true;
@@ -360,6 +300,7 @@ public class UserProfileActivity extends AppCompatActivity {
                 btnFollow.setBackgroundResource(R.drawable.button_following);
                 btnFollow.setEnabled(true);
                 btnFollow.setVisibility(View.VISIBLE);
+                btnMessage.setVisibility(View.VISIBLE);
                 break;
             case "pending":
                 isFollowing = false;
@@ -368,6 +309,7 @@ public class UserProfileActivity extends AppCompatActivity {
                 btnFollow.setBackgroundResource(R.drawable.button_follow);
                 btnFollow.setEnabled(false);
                 btnFollow.setVisibility(View.VISIBLE);
+                btnMessage.setVisibility(View.GONE);
                 break;
             default:
                 isFollowing = false;
@@ -376,6 +318,7 @@ public class UserProfileActivity extends AppCompatActivity {
                 btnFollow.setBackgroundResource(R.drawable.button_follow);
                 btnFollow.setEnabled(true);
                 btnFollow.setVisibility(View.VISIBLE);
+                btnMessage.setVisibility(View.GONE);
                 break;
         }
     }
@@ -384,20 +327,18 @@ public class UserProfileActivity extends AppCompatActivity {
         if (isBlocked) {
             profileName.setText("Blocked User");
             profileBio.setText("This user has been blocked");
-
-            if (profileImage != null) {
-                profileImage.setImageResource(R.drawable.default_profile);
-            } else if (profileImageRegular != null) {
-                profileImageRegular.setImageResource(R.drawable.default_profile);
-            }
-
+            profileImage.setImageResource(R.drawable.default_profile);
             btnFollow.setVisibility(View.GONE);
+            btnMessage.setVisibility(View.GONE);
             recyclerPosts.setVisibility(View.GONE);
             emptyPostsLayout.setVisibility(View.VISIBLE);
         } else {
-            // Only show follow button if not own profile
+            // Only show buttons if not own profile
             if (!isOwnProfile) {
                 btnFollow.setVisibility(View.VISIBLE);
+                if (isFollowing) {
+                    btnMessage.setVisibility(View.VISIBLE);
+                }
             }
             recyclerPosts.setVisibility(View.VISIBLE);
             emptyPostsLayout.setVisibility(View.GONE);
@@ -409,21 +350,22 @@ public class UserProfileActivity extends AppCompatActivity {
             Toast.makeText(this, "❌ Cannot follow yourself", Toast.LENGTH_SHORT).show();
             return;
         }
-
         String url = "http://" + serverIp + "/codekendra/api/follow_user.php";
         btnFollow.setEnabled(false);
-        btnFollow.setText("Sending...");
-
+        btnFollow.setText("Following...");
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {
                     Log.d(TAG, "Follow user response: " + response);
                     try {
                         JSONObject jsonResponse = new JSONObject(response);
                         if (jsonResponse.getBoolean("status")) {
-                            Toast.makeText(this, "✅ Follow request sent", Toast.LENGTH_SHORT).show();
-                            isFollowRequestPending = true;
-                            btnFollow.setText("Requested");
-                            btnFollow.setEnabled(false);
+                            Toast.makeText(this, "✅ Followed successfully", Toast.LENGTH_SHORT).show();
+                            isFollowing = true;
+                            isFollowRequestPending = false;
+                            btnFollow.setText("Following");
+                            btnFollow.setBackgroundResource(R.drawable.button_following);
+                            btnFollow.setEnabled(true);
+                            btnMessage.setVisibility(View.VISIBLE);
                         } else {
                             String errorMsg = jsonResponse.optString("error", "Unknown error");
                             Toast.makeText(this, "❌ " + errorMsg, Toast.LENGTH_SHORT).show();
@@ -450,7 +392,6 @@ public class UserProfileActivity extends AppCompatActivity {
                 return params;
             }
         };
-
         Volley.newRequestQueue(this).add(request);
     }
 
@@ -458,7 +399,6 @@ public class UserProfileActivity extends AppCompatActivity {
         String url = "http://" + serverIp + "/codekendra/api/unfollow_user.php";
         btnFollow.setEnabled(false);
         btnFollow.setText("Unfollowing...");
-
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {
                     Log.d(TAG, "Unfollow user response: " + response);
@@ -468,8 +408,9 @@ public class UserProfileActivity extends AppCompatActivity {
                             Toast.makeText(this, "✅ Unfollowed successfully", Toast.LENGTH_SHORT).show();
                             isFollowing = false;
                             btnFollow.setText("Follow");
-                            btnFollow.setEnabled(true);
                             btnFollow.setBackgroundResource(R.drawable.button_follow);
+                            btnFollow.setEnabled(true);
+                            btnMessage.setVisibility(View.GONE);
                         } else {
                             String errorMsg = jsonResponse.optString("error", "Unknown error");
                             Toast.makeText(this, "❌ " + errorMsg, Toast.LENGTH_SHORT).show();
@@ -496,13 +437,11 @@ public class UserProfileActivity extends AppCompatActivity {
                 return params;
             }
         };
-
         Volley.newRequestQueue(this).add(request);
     }
 
     private void blockUser() {
         String url = "http://" + serverIp + "/codekendra/api/block_user.php";
-
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {
                     Log.d(TAG, "Block user response: " + response);
@@ -534,13 +473,11 @@ public class UserProfileActivity extends AppCompatActivity {
                 return params;
             }
         };
-
         Volley.newRequestQueue(this).add(request);
     }
 
     private void unblockUser() {
         String url = "http://" + serverIp + "/codekendra/api/unblock_user.php";
-
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {
                     Log.d(TAG, "Unblock user response: " + response);
@@ -573,7 +510,6 @@ public class UserProfileActivity extends AppCompatActivity {
                 return params;
             }
         };
-
         Volley.newRequestQueue(this).add(request);
     }
 }
